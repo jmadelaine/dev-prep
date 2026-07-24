@@ -327,26 +327,29 @@ export function PullRequestFlowTaskPage() {
           <h2>Tasks</h2>
           <ol>
             <li>Confirm you are on the feature branch from Challenge 02.</li>
-            <li>Compare your branch against <code>main</code>.</li>
+            <li>
+              Compare your branch against <code>main</code>.
+            </li>
             <li>
               Fill in the PR notes so a reviewer can understand what changed.
             </li>
             <li>Open the pull request.</li>
             <li>Confirm the PR only includes the intended branch changes.</li>
-            <li>Merge the pull request into <code>main</code>.</li>
-            <li>Return to <code>main</code> and confirm it includes the merged work.</li>
+            <li>
+              Merge the pull request into <code>main</code>.
+            </li>
+            <li>
+              Return to <code>main</code> and confirm it includes the merged
+              work.
+            </li>
           </ol>
         </section>
 
         <section className="challenge-panel wide">
           <h2>Done when</h2>
           <ul>
-            <li>
-              The PR description clearly explains what changed.
-            </li>
-            <li>
-              The PR diff only includes the intended branch changes.
-            </li>
+            <li>The PR description clearly explains what changed.</li>
+            <li>The PR diff only includes the intended branch changes.</li>
             <li>
               The pull request has been merged into <code>main</code>.
             </li>

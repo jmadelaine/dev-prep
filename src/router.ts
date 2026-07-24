@@ -1,51 +1,55 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from "@tanstack/react-router";
 import {
   AppLayout,
   GitFirstBranchTaskPage,
   PullRequestFlowTaskPage,
   TaskIndexPage,
   TerminalBasicsTaskPage,
-} from './App'
+} from "./App";
 
 const rootRoute = createRootRoute({
   component: AppLayout,
-})
+});
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/',
+  path: "/",
   component: TaskIndexPage,
-})
+});
 
 const terminalBasicsRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/tasks/terminal-basics',
+  path: "/tasks/terminal-basics",
   component: TerminalBasicsTaskPage,
-})
+});
 
 const gitFirstBranchRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/tasks/git-first-branch',
+  path: "/tasks/git-first-branch",
   component: GitFirstBranchTaskPage,
-})
+});
 
 const pullRequestFlowRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/tasks/pull-request-flow',
+  path: "/tasks/pull-request-flow",
   component: PullRequestFlowTaskPage,
-})
+});
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
   terminalBasicsRoute,
   gitFirstBranchRoute,
   pullRequestFlowRoute,
-])
+]);
 
-export const router = createRouter({ routeTree })
+export const router = createRouter({ routeTree });
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
-    router: typeof router
+    router: typeof router;
   }
 }
