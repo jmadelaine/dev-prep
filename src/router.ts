@@ -3,6 +3,7 @@ import {
   AppLayout,
   GitFirstBranchTaskPage,
   PullRequestFlowTaskPage,
+  ReportAndFixBugTaskPage,
   TaskIndexPage,
   TerminalBasicsTaskPage,
 } from './App';
@@ -35,11 +36,18 @@ const pullRequestFlowRoute = createRoute({
   component: PullRequestFlowTaskPage,
 });
 
+const reportAndFixBugRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/tasks/report-and-fix-bug',
+  component: ReportAndFixBugTaskPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   terminalBasicsRoute,
   gitFirstBranchRoute,
   pullRequestFlowRoute,
+  reportAndFixBugRoute,
 ]);
 
 export const router = createRouter({ routeTree });
