@@ -172,15 +172,15 @@ export function TerminalBasicsTaskPage() {
 }
 
 function BranchPracticeCard() {
-  const [isClicked, setIsClicked] = useState('On');
+  const [isClicked, setIsClicked] = useState(true);
   return (
     <div className="change-target">
       <button
         onClick={() => {
-          setIsClicked(isClicked === 'On' ? 'Off' : 'On');
+          setIsClicked((prev) => !prev);
         }}
       >
-        {isClicked}
+        {isClicked ? 'On' : 'Off'}
       </button>
     </div>
   );
