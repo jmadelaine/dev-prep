@@ -357,7 +357,7 @@ function SteppingStonesCard() {
   const bottomRowStones = stoneIndexes.slice(stonesPerRow).reverse();
 
   function moveOneStep() {
-    setSteps(steps + 1);
+    setSteps((prev) => prev + 1);
   }
 
   function renderStone(index: number) {
