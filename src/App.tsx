@@ -1,4 +1,5 @@
 import { Link, Outlet } from '@tanstack/react-router';
+import { useState } from 'react';
 import './App.css';
 
 type Task = {
@@ -171,11 +172,16 @@ export function TerminalBasicsTaskPage() {
 }
 
 function BranchPracticeCard() {
+  const [isClicked, setIsClicked] = useState(true);
   return (
     <div className="change-target">
-      <p>
-        Replace this text with a button that shows "On" when toggled on and "Off" when toggled off.
-      </p>
+      <button
+        onClick={() => {
+          setIsClicked((prev) => !prev);
+        }}
+      >
+        {isClicked ? 'On' : 'Off'}
+      </button>
     </div>
   );
 }
