@@ -214,6 +214,104 @@
   line-height: 1.2;
 }
 
+.progress-target {
+  align-items: start;
+}
+
+.progress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 180px);
+}
+
+.progress-row {
+  display: flex;
+  gap: 6px;
+}
+
+.progress-step {
+  width: 28px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.progress-step.active {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.progress-input-label {
+  display: grid;
+  gap: 6px;
+  max-width: 180px;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+.progress-input-label input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 10px;
+  color: var(--text-h);
+  background: var(--surface);
+  font: inherit;
+}
+
+.progress-input-label input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.progress-actions button {
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 12px;
+  color: var(--text-h);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.progress-actions button:hover {
+  border-color: var(--accent);
+}
+
+.progress-actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.markdown-template {
+  overflow-x: auto;
+  margin: 14px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--code-bg);
+  white-space: pre-wrap;
+}
+
+.markdown-template code {
+  display: block;
+  padding: 0;
+  color: var(--text-h);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 @media (max-width: 760px) {
   .site-header {
     padding: 0 20px;

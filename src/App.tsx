@@ -37,6 +37,14 @@ const tasks: Task[] = [
     route: '/tasks/pull-request-flow',
     skills: ['PRs', 'reviews', 'merge readiness'],
   },
+  {
+    id: 'report-and-fix-bug',
+    title: 'Report and fix a bug',
+    summary: 'Run a broken stepping-stones control, file an issue, fix the bug, and verify it.',
+    status: 'ready',
+    route: '/tasks/report-and-fix-bug',
+    skills: ['issues', 'debugging', 'bugfix PRs'],
+  },
 ];
 
 export function AppLayout() {
@@ -336,6 +344,177 @@ export function PullRequestFlowTaskPage() {
             <li>
               Your local <code>main</code> branch includes the merged work.
             </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  );
+}
+
+function SteppingStonesCard() {
+  const [stepsToMove, setStepsToMove] = useState(1);
+  const [steps, setSteps] = useState(0);
+  const stoneCount = 10;
+  const currentStoneIndex = steps % stoneCount;
+  const stonesPerRow = stoneCount / 2;
+  const stoneIndexes = Array.from({ length: stoneCount }, (_, index) => index);
+  const topRowStones = stoneIndexes.slice(0, stonesPerRow);
+  const bottomRowStones = stoneIndexes.slice(stonesPerRow).reverse();
+
+  function moveOneStep() {
+    setSteps((prev) => prev + 1);
+  }
+
+  function renderStone(index: number) {
+    return (
+      <div
+        className={index === currentStoneIndex ? 'progress-step active' : 'progress-step'}
+        key={index}
+        aria-label={index === currentStoneIndex ? `Stone ${index + 1}, current` : undefined}
+      />
+    );
+  }
+
+  return (
+    <div className="change-target progress-target">
+      <span className="change-target-label">Stepping stone demo</span>
+      <p>
+        The <code>Step</code> button moves across the number of stones defined by{' '}
+        <code>Steps to take</code>.
+      </p>
+      <label className="progress-input-label">
+        Steps to take
+        <input
+          type="number"
+          min="1"
+          max="10"
+          value={stepsToMove}
+          onChange={(event) => setStepsToMove(Number(event.target.value))}
+        />
+      </label>
+      <div className="progress-actions">
+        <button
+          type="button"
+          onClick={() => {
+            Array.from({ length: stepsToMove }).forEach(() => moveOneStep());
+          }}
+        >
+          Step
+        </button>
+      </div>
+      <h3>Current stone: {currentStoneIndex + 1}</h3>
+      <div className="progress-bar" aria-label="Stone stepping path">
+        <div className="progress-row">{topRowStones.map(renderStone)}</div>
+        <div className="progress-row reverse">{bottomRowStones.map(renderStone)}</div>
+      </div>
+    </div>
+  );
+}
+
+const bugIssueTemplate = `## Summary
+The Step button only advances the stepping stones by one position.
+
+## Steps to reproduce
+1. Open the "Report and fix a bug" challenge.
+2. Confirm the current stone starts at 1.
+3. Change Steps to take to 4.
+4. Click Step once.
+
+## Expected result
+The current stone changes from 1 to 5.
+
+## Actual result
+The current stone changes from 1 to 2.
+
+## Notes
+The fix should keep the existing Step control and Steps to take input.`;
+
+export function ReportAndFixBugTaskPage() {
+  return (
+    <section className="page task-detail">
+      <Link to="/" className="back-link">
+        Back to tasks
+      </Link>
+
+      <div className="page-heading compact">
+        <p className="eyebrow">Challenge 04</p>
+        <h1>Report and fix a bug</h1>
+        <p>
+          Reproduce a bug, file a clear issue, fix the implementation, and verify the intended
+          behaviour.
+        </p>
+      </div>
+
+      <div className="challenge-grid">
+        <section className="challenge-panel">
+          <h2>Scenario</h2>
+          <p>
+            A teammate added a ten-stone control, but it does not move the requested number of
+            steps. Reproduce the bug, report it by creating an issue in GitHub, fix the bug, then
+            create a PR for the fix.
+          </p>
+        </section>
+
+        <section className="challenge-panel">
+          <h2>Rules</h2>
+          <ul>
+            <li>Run the app and reproduce the bug before editing code.</li>
+            <li>Create a GitHub issue for the bug before starting the fix.</li>
+            <li>Change the minimum amount of code to fix the bug.</li>
+            <li>Inspect the diff before committing.</li>
+          </ul>
+        </section>
+
+        <section className="challenge-panel wide">
+          <SteppingStonesCard />
+        </section>
+
+        <section className="challenge-panel wide">
+          <h2>Bug report issue</h2>
+          <p>Copy this markdown into a new repo issue before creating the bugfix branch.</p>
+          <pre className="markdown-template">
+            <code>{bugIssueTemplate}</code>
+          </pre>
+        </section>
+
+        <section className="challenge-panel wide">
+          <h2>Tasks</h2>
+          <ol>
+            <li>
+              Confirm the current stone starts at <code>1</code>.
+            </li>
+            <li>
+              Change <code>Steps to take</code> to <code>4</code>.
+            </li>
+            <li>
+              Click <code>Step</code> and confirm the current stone changes to <code>2</code>.
+            </li>
+            <li>Create a GitHub issue using the bug report template above.</li>
+            <li>
+              Create a <code>bug/{'<bug_description>'}</code> branch for the fix.
+            </li>
+            <li>Fix the bug with the smallest focused code change.</li>
+            <li>
+              Confirm <code>1</code> step moves forward by one position.
+            </li>
+            <li>
+              Confirm <code>4</code> steps moves forward by four positions.
+            </li>
+            <li>Confirm the path wraps from stone 10 back to stone 1.</li>
+            <li>Open a PR for the bugfix and link it to the issue.</li>
+          </ol>
+        </section>
+
+        <section className="challenge-panel wide">
+          <h2>Done when</h2>
+          <ul>
+            <li>The repo has a GitHub issue describing the bug.</li>
+            <li>The existing Step control and Steps to take input still work.</li>
+            <li>One step moves forward by one position.</li>
+            <li>Four steps moves forward by four positions.</li>
+            <li>The path wraps from stone 10 back to stone 1.</li>
+            <li>The PR links to the bug issue.</li>
+            <li>The PR is merged.</li>
           </ul>
         </section>
       </div>
